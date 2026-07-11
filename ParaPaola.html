@@ -1,0 +1,329 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Un atardecer para ti</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Caveat:wght@500;700&family=Outfit:wght@300;400&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --atardecer-alto:#3d2b6b;
+    --atardecer-medio:#c05070;
+    --atardecer-bajo:#ff8c5a;
+    --atardecer-horizonte:#ffc371;
+    --noche-alta:#060616;
+    --noche-media:#151038;
+    --noche-baja:#2b1b4d;
+    --asfalto:#0d0b14;
+    --neon:#ffd166;
+    --neon-rojo:#ff5e62;
+    --texto:#fff6ea;
+    --dur-atardecer:32s; /* duración de la puesta de sol */
+  }
+
+  *{margin:0;padding:0;box-sizing:border-box}
+  html,body{height:100%;height:100dvh;overflow:hidden}
+  body{font-family:'Outfit',sans-serif;background:var(--noche-alta);cursor:pointer;
+    -webkit-tap-highlight-color:transparent;touch-action:manipulation;
+    -webkit-user-select:none;user-select:none}
+
+  .escena{position:fixed;inset:0;overflow:hidden}
+
+  /* ---------- CIELO ---------- */
+  .cielo{position:absolute;inset:0;background:linear-gradient(to bottom,
+    var(--atardecer-alto) 0%,var(--atardecer-medio) 42%,
+    var(--atardecer-bajo) 68%,var(--atardecer-horizonte) 100%)}
+  .cielo-noche{position:absolute;inset:0;opacity:0;
+    background:linear-gradient(to bottom,var(--noche-alta) 0%,var(--noche-media) 55%,var(--noche-baja) 100%);
+    animation:anochecer var(--dur-atardecer) ease-in-out 6s forwards}
+  @keyframes anochecer{to{opacity:1}}
+
+  /* ---------- SOL ---------- */
+  .sol{position:absolute;left:50%;top:38%;width:130px;height:130px;margin-left:-65px;
+    border-radius:50%;
+    background:radial-gradient(circle at 35% 35%, #fff3c4, #ffc371 45%, #ff8c5a 80%);
+    box-shadow:0 0 80px 40px rgba(255,180,100,.55),0 0 200px 90px rgba(255,120,80,.25);
+    animation:puesta var(--dur-atardecer) ease-in forwards}
+  @keyframes puesta{to{top:76%;box-shadow:0 0 40px 15px rgba(255,140,90,.25);opacity:.15}}
+
+  /* ---------- ESTRELLAS (se generan con JS) ---------- */
+  .estrella{position:absolute;background:#fff;border-radius:50%;opacity:0;
+    animation:aparecer 8s ease forwards, titilar 3s ease-in-out infinite alternate}
+  @keyframes aparecer{to{opacity:var(--brillo,.9)}}
+  @keyframes titilar{from{transform:scale(1)}to{transform:scale(.55);opacity:.35}}
+
+  .luna{position:absolute;right:12%;top:12%;width:64px;height:64px;border-radius:50%;
+    background:radial-gradient(circle at 38% 35%, #fffdf5, #e8e2ff 70%);
+    box-shadow:0 0 40px 12px rgba(240,235,255,.35);opacity:0;
+    animation:aparecer 12s ease 22s forwards}
+
+  /* ---------- NUBES ---------- */
+  .nube{position:absolute;height:26px;border-radius:40px;filter:blur(9px);
+    background:rgba(255,200,160,.5);animation:derivar linear infinite;
+    transition:background 4s}
+  .nube::after{content:'';position:absolute;left:20%;top:-55%;width:55%;height:120%;
+    border-radius:50%;background:inherit}
+  @keyframes derivar{from{transform:translateX(-30vw)}to{transform:translateX(120vw)}}
+
+  /* ---------- SUELO / ESTACIONAMIENTO ---------- */
+  .suelo{position:absolute;left:0;right:0;bottom:0;height:26%;
+    background:linear-gradient(to bottom,#131020,var(--asfalto) 40%)}
+  .linea-parking{position:absolute;bottom:6%;width:70px;height:5px;border-radius:3px;
+    background:rgba(255,236,190,.14);transform:skewX(-38deg)}
+
+  /* ---------- PALMERAS ---------- */
+  .palmera{position:absolute;bottom:23%;opacity:.9}
+  .palmera svg{display:block}
+  .palmera-1{left:33%;animation:brisa 6s ease-in-out infinite alternate;transform-origin:bottom center}
+  .palmera-2{right:6%;bottom:24%;transform:scaleX(-1);animation:brisa 7s ease-in-out 1s infinite alternate;transform-origin:bottom center}
+  @keyframes brisa{from{rotate:-1.2deg}to{rotate:1.4deg}}
+
+  /* ---------- LOCAL McDONALD'S ---------- */
+  .mcd{position:absolute;left:4%;bottom:24%;display:flex;align-items:flex-end;gap:16px}
+  .mcd .edificio{position:relative;width:225px;height:95px;background:#17121f;
+    border-radius:4px 4px 0 0;box-shadow:0 0 30px rgba(255,190,120,.08)}
+  .mcd .techo{position:absolute;top:-16px;left:-8px;right:-8px;height:22px;
+    background:linear-gradient(#8c1d22,#5f1418);border-radius:6px 6px 0 0;
+    box-shadow:0 2px 10px rgba(140,29,34,.4)}
+  .mcd .arcos-techo{position:absolute;top:-62px;left:50%;transform:translateX(-50%);z-index:2}
+  .mcd .ventanas{position:absolute;left:14px;right:14px;top:22px;height:40px;display:flex;gap:10px}
+  .mcd .ventana{flex:1;background:linear-gradient(#ffd9a0,#f2b96e);opacity:.9;border-radius:3px;
+    box-shadow:0 0 14px rgba(255,200,130,.4)}
+  .mcd .puerta{position:absolute;left:50%;bottom:0;transform:translateX(-50%);
+    width:34px;height:30px;background:linear-gradient(#ffe2b0,#f0b060);border-radius:4px 4px 0 0}
+  .mcd .letrero-poste{display:flex;flex-direction:column;align-items:center}
+  .mcd .letrero-caja{padding:9px 12px 7px;background:#17121f;border-radius:10px;
+    border:2px solid rgba(255,204,0,.4);text-align:center;
+    box-shadow:0 0 22px rgba(255,204,0,.35), inset 0 0 14px rgba(255,204,0,.1);
+    animation:zumbido 4.5s linear infinite}
+  .mcd .abierto{font-size:.55rem;letter-spacing:.3em;color:var(--neon-rojo);
+    text-shadow:0 0 8px var(--neon-rojo);margin-top:4px}
+  .mcd .poste{width:7px;height:95px;background:#1a1626}
+  .arcos{filter:drop-shadow(0 0 9px rgba(255,204,0,.8)) drop-shadow(0 0 22px rgba(255,180,0,.35))}
+  @keyframes zumbido{0%,93%,95.5%,100%{opacity:1}94%,96%{opacity:.55}}
+  @media (max-width:700px){
+    .mcd{left:1%;transform:scale(.58);transform-origin:bottom left}
+    .carro svg{width:185px;height:auto}
+    .farol{right:1%;transform:scale(.8);transform-origin:bottom right}
+    .farol .cono{border-left-width:40px;border-right-width:40px;border-bottom-width:130px}
+    .palmera-2{display:none}
+    .palmera-1{left:auto;right:20%}
+    .palmera-1 svg{width:85px;height:auto}
+    .sol{width:95px;height:95px;margin-left:-48px}
+    .luna{width:48px;height:48px;right:9%;top:9%}
+    .mensajes{top:22%}
+  }
+
+  /* ---------- POSTE DE LUZ ---------- */
+  .farol{position:absolute;right:22%;bottom:24%}
+  .farol .poste{width:7px;height:160px;background:#151222;margin:0 auto;border-radius:3px}
+  .farol .brazo{position:absolute;top:0;left:50%;width:46px;height:7px;background:#151222;border-radius:3px}
+  .farol .foco{position:absolute;top:5px;left:calc(50% + 38px);width:16px;height:10px;
+    border-radius:0 0 8px 8px;background:var(--neon);
+    box-shadow:0 0 18px 6px rgba(255,220,140,.8)}
+  .farol .cono{position:absolute;top:12px;left:calc(50% + 12px);width:0;height:0;
+    border-left:55px solid transparent;border-right:55px solid transparent;
+    border-bottom:165px solid rgba(255,225,160,.09)}
+
+  /* ---------- CARRO ---------- */
+  .carro{position:absolute;left:50%;bottom:9%;transform:translateX(-50%);
+    animation:vaiven 3.4s ease-in-out infinite alternate}
+  @keyframes vaiven{from{transform:translateX(-50%) translateY(0)}to{transform:translateX(-50%) translateY(-2.5px)}}
+
+  /* corazoncitos que salen del carro */
+  .corazon{position:fixed;font-size:15px;opacity:0;pointer-events:none;
+    animation:flotar 4.5s ease-in forwards}
+  @keyframes flotar{
+    0%{opacity:0;transform:translateY(0) scale(.6)}
+    12%{opacity:.95}
+    100%{opacity:0;transform:translateY(-130px) translateX(var(--sway,14px)) scale(1.15) rotate(10deg)}}
+
+  /* ---------- MENSAJES ---------- */
+  .mensajes{position:absolute;left:50%;top:26%;transform:translateX(-50%);
+    width:min(88vw,640px);text-align:center;z-index:10}
+  .mensaje{font-family:'Caveat',cursive;font-weight:600;color:var(--texto);
+    font-size:clamp(1.9rem,5vw,3rem);line-height:1.25;
+    text-shadow:0 2px 18px rgba(0,0,0,.45);
+    opacity:0;filter:blur(6px);transform:translateY(12px);
+    transition:opacity 1.6s ease, filter 1.6s ease, transform 1.6s ease}
+  .mensaje.visible{opacity:1;filter:blur(0);transform:translateY(0)}
+
+  .pista{position:absolute;bottom:calc(3% + env(safe-area-inset-bottom));left:50%;transform:translateX(-50%);
+    font-size:.72rem;letter-spacing:.28em;color:rgba(255,246,234,.55);
+    animation:latido 2.6s ease-in-out infinite}
+  @keyframes latido{0%,100%{opacity:.35}50%{opacity:.85}}
+
+  @media (prefers-reduced-motion: reduce){
+    *,*::before,*::after{animation-duration:.01s !important;animation-delay:0s !important}
+  }
+</style>
+</head>
+<body>
+<div class="escena" id="escena">
+  <div class="cielo"></div>
+  <div class="cielo-noche"></div>
+  <div class="sol"></div>
+  <div class="luna"></div>
+
+  <!-- nubes -->
+  <div class="nube" style="top:14%;width:150px;animation-duration:85s"></div>
+  <div class="nube" style="top:24%;width:210px;animation-duration:110s;animation-delay:-40s"></div>
+  <div class="nube" style="top:9%;width:120px;animation-duration:95s;animation-delay:-70s"></div>
+
+  <div class="suelo"></div>
+  <div class="linea-parking" style="left:18%"></div>
+  <div class="linea-parking" style="left:38%"></div>
+  <div class="linea-parking" style="left:58%"></div>
+  <div class="linea-parking" style="left:78%"></div>
+
+  <!-- palmeras -->
+  <div class="palmera palmera-1">
+    <svg width="120" height="190" viewBox="0 0 120 190" fill="#0e0b18">
+      <path d="M58 190 Q54 120 60 70 L66 70 Q64 120 66 190 Z"/>
+      <path d="M62 72 Q30 55 8 66 Q28 38 62 60 Q40 28 20 24 Q52 20 66 56 Q64 18 84 6 Q74 34 70 58 Q92 30 112 36 Q94 52 70 66 Q100 62 114 78 Q90 78 64 72 Z"/>
+    </svg>
+  </div>
+  <div class="palmera palmera-2">
+    <svg width="95" height="150" viewBox="0 0 120 190" fill="#0e0b18">
+      <path d="M58 190 Q54 120 60 70 L66 70 Q64 120 66 190 Z"/>
+      <path d="M62 72 Q30 55 8 66 Q28 38 62 60 Q40 28 20 24 Q52 20 66 56 Q64 18 84 6 Q74 34 70 58 Q92 30 112 36 Q94 52 70 66 Q100 62 114 78 Q90 78 64 72 Z"/>
+    </svg>
+  </div>
+
+  <!-- local McDonald's -->
+  <div class="mcd">
+    <div class="edificio">
+      <svg class="arcos arcos-techo" width="52" height="45" viewBox="0 0 272.7 238.5">
+        <path fill="#fc0" d="m195.8 17.933c23.3 0 42.2 98.3 42.2 219.7h34c0-130.7-34.3-236.5-76.3-236.5-24 0-45.2 31.7-59.2 81.5-14-49.8-35.2-81.5-59-81.5-42 0-76.2 105.7-76.2 236.4h34c0-121.4 18.7-219.6 42-219.6s42.2 90.8 42.2 202.8h33.8c0-112 19-202.8 42.3-202.8"/>
+      </svg>
+      <div class="techo"></div>
+      <div class="ventanas">
+        <div class="ventana"></div><div class="ventana"></div><div class="ventana"></div>
+      </div>
+      <div class="puerta"></div>
+    </div>
+    <div class="letrero-poste">
+      <div class="letrero-caja">
+        <svg class="arcos" width="38" height="33" viewBox="0 0 272.7 238.5">
+          <path fill="#fc0" d="m195.8 17.933c23.3 0 42.2 98.3 42.2 219.7h34c0-130.7-34.3-236.5-76.3-236.5-24 0-45.2 31.7-59.2 81.5-14-49.8-35.2-81.5-59-81.5-42 0-76.2 105.7-76.2 236.4h34c0-121.4 18.7-219.6 42-219.6s42.2 90.8 42.2 202.8h33.8c0-112 19-202.8 42.3-202.8"/>
+        </svg>
+        <div class="abierto">ABIERTO 24H</div>
+      </div>
+      <div class="poste"></div>
+    </div>
+  </div>
+
+  <!-- poste de luz -->
+  <div class="farol">
+    <div class="brazo"></div>
+    <div class="foco"></div>
+    <div class="cono"></div>
+    <div class="poste"></div>
+  </div>
+
+  <!-- carro con los dos adentro -->
+  <div class="carro" id="carro">
+    <svg width="260" height="110" viewBox="0 0 260 110">
+      <!-- cuerpo -->
+      <path d="M18 78 Q16 56 40 52 L62 48 Q80 22 122 20 L168 20 Q198 24 212 48 L232 54 Q248 58 246 78 L242 88 Q240 92 232 92 L30 92 Q20 92 18 84 Z" fill="#12101c"/>
+      <!-- ventanas con luz cálida adentro -->
+      <path d="M74 48 Q88 28 120 27 L122 48 Z" fill="#ffd9a0" opacity="0.85"/>
+      <path d="M132 27 L164 27 Q188 30 200 48 L132 48 Z" fill="#ffd9a0" opacity="0.85"/>
+      <!-- las dos siluetas -->
+      <circle cx="104" cy="40" r="7.5" fill="#12101c"/>
+      <rect x="96" y="45" width="17" height="8" rx="4" fill="#12101c"/>
+      <circle cx="156" cy="40" r="7.5" fill="#12101c"/>
+      <rect x="148" y="45" width="17" height="8" rx="4" fill="#12101c"/>
+      <!-- ruedas -->
+      <circle cx="66" cy="92" r="15" fill="#08070d"/>
+      <circle cx="66" cy="92" r="6" fill="#2a2438"/>
+      <circle cx="196" cy="92" r="15" fill="#08070d"/>
+      <circle cx="196" cy="92" r="6" fill="#2a2438"/>
+      <!-- brillo del techo -->
+      <path d="M90 24 Q125 16 165 22" stroke="rgba(255,210,150,.35)" stroke-width="2" fill="none"/>
+    </svg>
+  </div>
+
+  <!-- mensajes -->
+  <div class="mensajes"><div class="mensaje" id="mensaje"></div></div>
+  <div class="pista" id="pista">TOCA LA PANTALLA</div>
+</div>
+
+<script>
+
+const MENSAJES = [
+  "Hellou amorrrr…",
+  "Solo queria demostrarte a mi manera que te amo mucho",
+  "Para mi hasta comer en un estacionamiento significa algo muy bonito que aprecio mucho",
+  "Sigo aqui, ante cualquier adversidad mi amor por ti siempre estará aquí.",
+  "A veces las cosas se ponen dificiles, a veces parece que no compaginamos",
+  "Pero te prometo que eres el amor de mi vida",
+  "se que eso bastará para dar fuerzas a solucionar cualquier problema",
+  "Se que tendremos un futuro bonito, pero mas allá de cualquier cosa",
+  "siempre nos tendremos como persona",
+  "Te amo, Paola 💛"
+];
+
+/* ---------- estrellas aleatorias ---------- */
+const escena = document.getElementById('escena');
+for (let i = 0; i < 90; i++) {
+  const e = document.createElement('div');
+  e.className = 'estrella';
+  const t = 1 + Math.random() * 2.2;
+  e.style.width = e.style.height = t + 'px';
+  e.style.left = Math.random() * 100 + '%';
+  e.style.top = Math.random() * 62 + '%';
+  e.style.setProperty('--brillo', (0.4 + Math.random() * 0.6).toFixed(2));
+  e.style.animationDelay = (14 + Math.random() * 22) + 's, ' + (Math.random() * 3) + 's';
+  escena.appendChild(e);
+}
+
+/* ---------- corazoncitos desde el carro ---------- */
+const carro = document.getElementById('carro');
+let ritmoCorazones = 2600;
+function soltarCorazon() {
+  const c = document.createElement('div');
+  c.className = 'corazon';
+  c.textContent = ['💛','❤️','🧡','💕'][Math.floor(Math.random() * 4)];
+  const r = carro.getBoundingClientRect();
+  c.style.left = (r.left + r.width * (0.35 + Math.random() * 0.3)) + 'px';
+  c.style.top = (r.top + 10) + 'px';
+  c.style.setProperty('--sway', (Math.random() * 50 - 25) + 'px');
+  document.body.appendChild(c);
+  setTimeout(() => c.remove(), 4600);
+  setTimeout(soltarCorazon, ritmoCorazones * (0.6 + Math.random() * 0.8));
+}
+setTimeout(soltarCorazon, 5000);
+
+/* ---------- avance de mensajes al tocar ---------- */
+const msg = document.getElementById('mensaje');
+const pista = document.getElementById('pista');
+let indice = -1, bloqueado = false;
+
+function avanzar() {
+  if (bloqueado || indice >= MENSAJES.length - 1 && indice !== -1) {
+    if (indice >= MENSAJES.length - 1) ritmoCorazones = 700; // lluvia de corazones al final
+    return;
+  }
+  bloqueado = true;
+  msg.classList.remove('visible');
+  setTimeout(() => {
+    indice++;
+    msg.textContent = MENSAJES[indice];
+    msg.classList.add('visible');
+    bloqueado = false;
+    if (indice === MENSAJES.length - 1) {
+      pista.style.display = 'none';
+      ritmoCorazones = 700;
+    }
+  }, indice === -1 ? 100 : 900);
+}
+document.body.addEventListener('click', avanzar);
+document.body.addEventListener('keydown', e => { if (e.key === ' ' || e.key === 'Enter') avanzar(); });
+
+
+setTimeout(avanzar, 3000);
+</script>
+</body>
+</html>
